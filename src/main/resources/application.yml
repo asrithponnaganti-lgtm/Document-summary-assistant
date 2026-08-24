@@ -1,0 +1,47 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: document-summary-assistant
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 30MB
+      enabled: true
+  thymeleaf:
+    cache: false
+    mode: HTML
+    encoding: UTF-8
+  ai:
+    model:
+      chat: google-genai
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY:}
+        chat:
+          options:
+            model: ${GEMINI_MODEL:gemini-2.5-flash}
+            temperature: 0.3
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-2.5-flash}
+    temperature: 0.3
+    max-tokens: 4096
+  ocr:
+    enabled: true
+    fallback-to-vision: true
+  summary:
+    short-max-words: 150
+    medium-max-words: 350
+    long-max-words: 800
